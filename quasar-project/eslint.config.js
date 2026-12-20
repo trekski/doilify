@@ -39,6 +39,7 @@ export default defineConfigWithVueTs(
     files: ['**/*.ts', '**/*.vue'],
     rules: {
       '@typescript-eslint/consistent-type-imports': ['error', { prefer: 'type-imports' }],
+     // 'vue/block-lang': 'off',
     },
   },
   // https://github.com/vuejs/eslint-config-typescript
@@ -66,7 +67,8 @@ export default defineConfigWithVueTs(
       'prefer-promise-reject-errors': 'off',
       // slots use the "#" shorthand everywhere, as in the Quasar docs
       'vue/v-slot-style': ['warn', 'shorthand'],
-
+      // allow ts and js in scripts
+      'vue/block-lang': ['error', {'script' : {'lang' : ['ts', 'js'] } } ],
       // allow debugger during development only
       'no-debugger': process.env.NODE_ENV === 'production' ? 'error' : 'off',
     },

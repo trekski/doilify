@@ -27,12 +27,17 @@ import MainGraph from './components/MainGraph.vue'
 //   this.$refs.MainGraph.refocus()
 // }
 
+function reset() {
+    alert('a')
+}
 </script>
 
 <template>
   <div id="wrapper">
     <div style="position: absolute; right: 10px">v. 1.0.0</div>
     <MainGraph />
+
+    <q-btn style ="position: absolute; bottom: 10px; left: 10px;" label="reset" color="primary" @click="reset"/>
   </div>
 </template>
 

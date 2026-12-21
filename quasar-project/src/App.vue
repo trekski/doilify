@@ -1,5 +1,5 @@
 <script setup>
-import MockGraph from './components/MockGraph.vue'
+import MainGraph from './components/MainGraph.vue'
 // import MainGraph from '../components/MainGraph.vue'
 
 // name ????
@@ -31,15 +31,8 @@ import MockGraph from './components/MockGraph.vue'
 
 <template>
   <div id="wrapper">
-    <!-- where the doily graph will be displayed -->
-    <div style="position: absolute; left: 60px">v. 1.0.0 d</div>
-
-    <!-- <MainGraph
-      ref="MainGraph"
-      :app-state="appState"
-      @stitch-selected="changeSelectedStitch"
-    /> -->
-    <MockGraph />
+    <div style="position: absolute; right: 10px">v. 1.0.0</div>
+    <MainGraph />
   </div>
 </template>
 
@@ -51,17 +44,6 @@ import MockGraph from './components/MockGraph.vue'
   height: 100%;
 }
 
-html,
-body {
-  height: 100%;
-  margin: 0px;
-  font-family: sans-serif;
-  --main-accent: orange;
-  --main-accent-highlight: gold;
-  --text-accent: white;
-  --text-accent-highlight: DarkGoldenRod;
-}
-
 #wrapper {
   position: relative;
   outline-offset: -1px;
@@ -69,13 +51,4 @@ body {
   border: solid 1px black;
 }
 
-#wrapper .layer {
-  position: absolute;
-  top: 0px;
-  left: 0px;
-  outline-offset: -5px;
-  width: 100%;
-  height: 100%;
-  background: #0005;
-}
 </style>

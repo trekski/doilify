@@ -14,8 +14,8 @@ export const useGraphPositionStore = defineStore(
         const baseShiftY = ref(document.documentElement.clientHeight / 2)
         const isDragged = ref(false)
         const isMouseOver = ref(false)
-        const mouseX = ref(0)
-        const mouseY = ref(0)
+        const mouseScreenX = ref(0)
+        const mouseScreenY = ref(0)
 
         // computed
         const graphScale = computed(
@@ -23,6 +23,32 @@ export const useGraphPositionStore = defineStore(
         )
         const graphRotate = computed(
             () => rotateFactor.value / 10
+        )
+        const graphRotateRad = computed(
+            () => rotateFactor.value / 3600 * 2 * Math.PI
+        )
+        const screenToGraph = computed(
+            () => {
+                 let sx = mouseScreenX.value
+                let sy = mouseScreenY.value
+                sx -= baseShiftX.value
+                sy -= baseShiftY.value 
+                let x = sx * Math.cos(graphRotateRad.value)
+                    + sy * Math.sin(graphRotateRad.value)
+                let y = -sx * Math.sin(graphRotateRad.value)
+                    + sy * Math.cos(graphRotateRad.value)
+                x /= graphScale.value
+                y /= graphScale.value
+                x -= shiftX.value
+                y -= shiftY.value
+                return [x, y]
+            }
+        )
+        const mouseGraphX = computed (
+            () => screenToGraph.value[0]
+        )
+        const mouseGraphY = computed(
+            () => screenToGraph.value[1]
         )
 
         // setters
@@ -45,9 +71,12 @@ export const useGraphPositionStore = defineStore(
             isDragged,
             graphScale,
             graphRotate,
+            graphRotateRad,
             isMouseOver,
-            mouseX,
-            mouseY,
+            mouseScreenX,
+            mouseScreenY,
+            mouseGraphX,
+            mouseGraphY,
             resetGraph 
         }
     }

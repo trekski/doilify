@@ -87,6 +87,29 @@ function adjsutBase() {
   graphPositionStore.baseShiftY = document.documentElement.clientHeight / 2
 }
 
+function startTrackMouse () {
+  graphPositionStore.isMouseOver = true
+  console.log("start track")
+}
+
+function endTrackMouse () {
+  graphPositionStore.isMouseOver = false
+  console.log("end track")
+}
+
+function trackMouse(e) {
+  // const screenX =  e.offsetX - graphPositionStore.baseShiftX 
+  // const ScreenY= e.offsetY - graphPositionStore.baseShiftY
+  // const rads = graphPositionStore.graphRotate / 360 * 2 * Math.PI
+  // let graphX = screenX * Math.cos(rads) + ScreenY * Math.sin(rads)
+  // let graphY = - screenX * Math.sin(rads) + ScreenY * Math.cos(rads)
+  // graphX /= graphPositionStore.graphScale
+  // graphY /= graphPositionStore.graphScale
+  // graphPositionStore.mouseX = graphX
+  // graphPositionStore.mouseY = graphY
+  graphPositionStore.mouseScreenX = e.offsetX
+  graphPositionStore.mouseScreenY = e.offsetY
+}
 // HOOKS
 
 onMounted(
@@ -105,6 +128,7 @@ onMounted(
     @mouseup="dragStop"
 
     @mousemove.exact="dragPan"
+    @mousemove="trackMouse"
     @mousemove.shift="dragPivot"
 
     @mousewheel.exact="scrollZoom"
@@ -112,16 +136,29 @@ onMounted(
     @mousewheel.shift="scrollPivot"
     @wheel.shift="scrollPivot"
 
+    @mouseover="startTrackMouse"
+    @mouseleave="endTrackMouse"
+
   >
     <g
       id="graphMover"
-      :transform="`translate(${graphPositionStore.baseShiftX} ${graphPositionStore.baseShiftY}), scale(${graphPositionStore.graphScale}), rotate(${graphPositionStore.graphRotate}), translate(${graphPositionStore.shiftX} ${graphPositionStore.shiftY})`"
-      @keydown="k"
+      :transform="`
+        translate(
+          ${graphPositionStore.baseShiftX}
+          ${graphPositionStore.baseShiftY}
+          )
+        ,scale(${graphPositionStore.graphScale})
+        ,rotate(${graphPositionStore.graphRotate})
+        ,translate(
+          ${graphPositionStore.shiftX}
+          ${graphPositionStore.shiftY}
+        )
+      `"
     >
-    <circle
-      :cx="graphPositionStore.mouseX - 100"
-      :cy="graphPositionStore.mouseY - 100"
-      r="100"
+    <circle v-if="graphPositionStore.isMouseOver"
+      :cx="graphPositionStore.mouseGraphX - 10"
+      :cy="graphPositionStore.mouseGraphY - 10"
+      r="10"
       fill="lime"
     /><MockGraph />
     </g>
@@ -136,8 +173,10 @@ onMounted(
       y="100"
       style=" fill: #aaa"
     >
-      debug graph
-      ROTATE {{ graphPositionStore.graphRotate  }}
+      screen
+      {{ graphPositionStore.mouseScreenX }} : {{ graphPositionStore.mouseScreenY }}
+      graph
+      {{ graphPositionStore.mouseGraphX }}
     </text>
     
   </svg>

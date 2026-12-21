@@ -67,10 +67,14 @@ export default defineConfigWithVueTs(
       'prefer-promise-reject-errors': 'off',
       // slots use the "#" shorthand everywhere, as in the Quasar docs
       'vue/v-slot-style': ['warn', 'shorthand'],
-      // allow ts and js in scripts
-      'vue/block-lang': ['error', {'script' : {'lang' : ['ts', 'js'] } } ],
       // allow debugger during development only
       'no-debugger': process.env.NODE_ENV === 'production' ? 'error' : 'off',
+      // ADDED BY ME
+      // soemitmes I do not want the EXACT modifier
+      'vue/use-v-on-exact' : 'warn',
+      // allow ts and js in scripts
+      'vue/block-lang': ['error', {'script' : {'lang' : ['ts', 'js'] } } ],
+      
     },
   },
 

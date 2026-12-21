@@ -18,9 +18,9 @@ function crochetDrawDemo (log) {
   link.setNewPath(line)
 
   function drawsim (link) {
-    link.pathCommands.forEach((command, i) => {
+    link.pathCommands.forEach((command) => {
       log(`cmd : ${command.cmd}`)
-      command.params.forEach((twovector, j) => {
+      command.params.forEach((twovector) => {
         log(` - ${twovector.vPerc.scale(100)} % ${twovector.vAbs} u`)
       })
     })

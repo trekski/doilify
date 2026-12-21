@@ -5,14 +5,11 @@ function crochetStitchDemo (log) {
   let s, n, n2
 
   n = crochetNodeFactory.getNewObject('start', 'stitch', [0, 0])
-  n = crochetNodeFactory.getNewObject('start', 'stitch', [0, 0])
-  s = 0
-  s = 1
   log(n)
 
   s = crochetStitchFactory.getNewObject('default', 'doily', n)
 
-  log`*** default stitch ***`
+  log(`*** default stitch ***`)
 
   log(`${s.id}`)
   log(`${s.sequence}`)
@@ -21,14 +18,14 @@ function crochetStitchDemo (log) {
   log(`start : ${s.getStartNode()}`)
   log(`end : ${s.getEndNode()}`)
 
-  log`*** origin stitch ***`
+  log(`*** origin stitch ***`)
 
   s = crochetStitchFactory.getNewObject('origin', 'doily')
 
   log(`nodes : ${s.getNodes()}`)
   log(`links : ${s.getLinks()}`)
 
-  log`*** chain stitch ***`
+  log(`*** chain stitch ***`)
 
   n = s.getLastLoop()
   log(`${n._links}`)

@@ -146,9 +146,8 @@ class CrochetStitch {
 
   getFirstLoop () {
     let wrkNode = this.getStartNode() // start at the beginning
-    const sameStitch = this
 
-    while (wrkNode.getContext() === sameStitch) {
+    while (wrkNode.getContext() === this) {
       // if possible,  return a "loop" node
       if (wrkNode.isLoopable) return wrkNode
       // otherwise, proceed to next node in main sequence
@@ -164,10 +163,9 @@ class CrochetStitch {
   }
 
   getLastLoop () {
-    let wrkNode = this.getEndNode() // start at the beginning
-    const sameStitch = this
-
-    while (wrkNode.getContext() === sameStitch) {
+    var wrkNode = this.getEndNode() // start at the beginning
+    
+    while (wrkNode.getContext() === this) {
       // if possible,  return a "loop" node
       if (wrkNode.isLoopable) return wrkNode
       // otherwise, proceed to next node in main sequence
@@ -186,11 +184,11 @@ class CrochetStitch {
   // - remove all its nodes
   // - remove all its links
   apoptose () {
-    this._links.forEach((item, i) => {
+    this._links.forEach((item) => {
       item.apoptose()
     })
     this._links.splice(0)
-    this._nodes.forEach((item, i) => {
+    this._nodes.forEach((item) => {
       item.apoptose()
     })
     this._nodes.splice(0)

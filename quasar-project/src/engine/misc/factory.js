@@ -8,7 +8,9 @@ class FactoryClass {
         this.getKeyType = (typeof exampleClass.prototype[attributeName]) // exampleClass must have the attribute attr defined
         this.getKeyAttr = attributeName
       } else {
-        throw new Error(`factoryClass : class '${exampleClass.name}' does not have the attribute/method '${attributeName}'`)
+        throw new Error(
+          `factoryClass : class '${exampleClass.name}' does not have the attribute/method '${attributeName}'`
+        )
       }
     } else {
       this.getKeyType = false
@@ -24,10 +26,15 @@ class FactoryClass {
           ? newClass.prototype[this.getKeyAttr]()
           : newClass.prototype[this.getKeyAttr]
       } catch (error) {
-        throw new Error(`${this.className} factory : class ${newClass.name} must expose the '${this.getTypeFunc}' method or attribute`)
+        throw new Error(
+          `${this.className} factory : class ${newClass.name} must expose the '${this.getTypeFunc}' method or attribute`,
+          {cause: error}
+        )
       }
     } else { // class has no code accessor - ge it explicitly
-      if (classKey === false) throw new Error(`factoryClass : factory of '${this.className}' needs explicit keys`)
+      if (classKey === false) throw new Error(
+        `factoryClass : factory of '${this.className}' needs explicit keys`
+      )
       key = classKey
     }
     const item = {
@@ -42,14 +49,18 @@ class FactoryClass {
   getNewObject (type, ...rest) {
     const Cls = this.knownClasses.get(type).class
     const extraArgs = this.knownClasses.get(type).arguments
-    if (typeof Cls === 'undefined') throw new Error(`${this.className} factory : invalid ${this.className} type '${type}'`)
+    if (typeof Cls === 'undefined') throw new Error(
+      `${this.className} factory : invalid ${this.className} type '${type}'`
+    )
     const constructorArgs = extraArgs.concat(rest)
     return new Cls(...constructorArgs)
   }
 
   getClass (type) {
     const Cls = this.knownClasses.get(type).class
-    if (typeof Cls === 'undefined') throw new Error(`${this.className} factory : invalid ${this.className} type '${type}'`)
+    if (typeof Cls === 'undefined') throw new Error(
+      `${this.className} factory : invalid ${this.className} type '${type}'`
+    )
     return Cls
   }
 

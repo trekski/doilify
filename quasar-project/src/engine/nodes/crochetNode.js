@@ -103,14 +103,12 @@ class CrochetNode {
   // returns all links associated with this node, filtered by link type and direction
   // possible call arguments: linkType, linkDir
   getNeighborLinks (dir = '', type = '') {
-    // where the temp results will be stored
-    var links = []
 
     // The filtering link direction must be either empty, "IN" or "OUT"
     if (dir !== '' && dir !== 'in' && dir !== 'out') throw new Error('crochetNode.getNeighborLinks: invalid direction')
 
     // Get the required links
-    links = this._links.filter(
+    var links = this._links.filter(
       (link) => (
         (type === '' || link.type === type) &&
         (

@@ -2,8 +2,6 @@
 
 import { ref, computed } from 'vue'
 
-import Vec2d from '../engine/misc/vector.js'
-
 //data
 const columns = ref(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q'])
 const shiftX = ref(0)
@@ -34,7 +32,7 @@ function dragPan (e) {
   executePan(e.movementX, e.movementY)
 }
 function executePan (deltaX, deltaY) {
-  // to apply correct shifts, we need to transfortm pointer coords
+  // to apply correct shifts, we need to transfortm pointer coords.
   // into the SVG-after-transformation coords.
   deltaX /= graphScale.value
   deltaY /= graphScale.value
@@ -42,7 +40,7 @@ function executePan (deltaX, deltaY) {
   shiftX.value += deltaX * Math.cos(rads) + deltaY * Math.sin(rads)
   shiftY.value += -deltaX * Math.sin(rads) + deltaY * Math.cos(rads)
 }
-function executeZoom (e) {
+function scrollZoom (e) {
   let newZoom = scaleFactor.value
   newZoom += e.wheelDeltaY / 4
   newZoom = Math.min(400, Math.max(-400, newZoom))
@@ -54,7 +52,7 @@ function dragPivot (e) {
       const H = e.clientX - baseShiftX.value
       const V = e.clientY - baseShiftY.value
       const R = Math.sqrt(H * H + V * V)
-      let deltaRotate = 0
+      let deltaRotate
       if (Math.abs(H) > Math.abs(V)) {
         // dragging happened closer to horizontal mid-axis
         deltaRotate = (H > 0) ? e.movementY : -e.movementY
@@ -67,8 +65,8 @@ function dragPivot (e) {
       newRotate = newRotate % 3600
       rotateFactor.value = newRotate
 }
-function executePivot (e) {
-  let newRotate = rotateFactor.value
+function scrollPivot (e) {
+  newRotate = rotateFactor.value
   newRotate += e.wheelDeltaY / 2
   rotateFactor.value = newRotate
 }
@@ -79,13 +77,13 @@ function executePivot (e) {
     id="graph"
     ref="defaultFocus"
     tabindex="0"
-    @mousedown.middle="dragStart"
-    @mouseup.middle="dragStop"
+    @mousedown="dragStart"
+    @mouseup="dragStop"
     @mouseleave="dragStop"
     @mousemove.exact="dragPan"
     @mousemove.shift="dragPivot"
-    @mousewheel.exact="executeZoom"
-    @mousewheel.shift="executePivot"
+    @mousewheel.exact="scrollZoom"
+    @mousewheel.shift="scrollPivot"
   >
     <g
       id="graphMover"

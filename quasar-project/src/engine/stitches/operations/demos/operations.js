@@ -101,7 +101,7 @@ function crochetOperationDemo (log) {
 
   const l = crochetLinkFactory.getNewObject('sequence', 'A', t, s)
 
-  log`before merge`
+  log(`before merge`)
 
   log(`source ${s.id} : ${s.getNeighborNodes().map(e => e.id)}`)
   log(`target ${t.id} : ${t.getNeighborNodes().map(e => e.id)}`)
@@ -109,7 +109,7 @@ function crochetOperationDemo (log) {
   x = crochetOperationFactory.getNewObject('merge', sub, ['left'])
   r = x.exec()
 
-  log`after merge`
+  log(`after merge`)
 
   log(`deleted node : ${r.delNode.id}`)
   log(`deleted link : ${r.delLink.id}`)

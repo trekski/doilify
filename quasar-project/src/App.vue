@@ -1,22 +1,16 @@
 <script setup>
+
+// IMPORTS
+
+// compnents
 import MainGraph from './components/MainGraph.vue'
-// import MainGraph from '../components/MainGraph.vue'
 
-// name ????
-///name: 'App',
+// stores
+import { useGraphPositionStore } from '@/stores/graphPosition'
+const graphPositionStore = useGraphPositionStore()
 
-// componenets ???
-// components: {
-//     MainMenu: MainMenu,
-//     ModalWindow: ModalWindow,
-//     // MockGraph: MockGraph
-//     MainGraph: MainGraph
-// },
+// METHODS
 
-// data
-// -- NONE --
-
-// methods
 // function makeStitch () {
 //   this.$refs.MainGraph.$refs.graphDoily.makeStitch()
 //   this.$refs.MainGraph.refocus()
@@ -27,9 +21,10 @@ import MainGraph from './components/MainGraph.vue'
 //   this.$refs.MainGraph.refocus()
 // }
 
-function reset() {
-    alert('a')
+function resetGraph() {
+    graphPositionStore.resetGraph()
 }
+
 </script>
 
 <template>
@@ -37,7 +32,7 @@ function reset() {
     <div style="position: absolute; right: 10px">v. 1.0.0</div>
     <MainGraph />
 
-    <q-btn style ="position: absolute; bottom: 10px; left: 10px;" label="reset" color="primary" @click="reset"/>
+    <q-btn style ="position: absolute; bottom: 10px; left: 10px;" label="reset" color="primary" @click="resetGraph"/>
   </div>
 </template>
 

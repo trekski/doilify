@@ -8,11 +8,14 @@ export const useGraphPositionStore = defineStore(
         //state
         const shiftX = ref(0)
         const shiftY =  ref(0)
-        const scaleFactor =  ref(0)
-        const rotateFactor =  ref(0)
+        const scaleFactor = ref(0)
+        const rotateFactor = ref(0)
         const baseShiftX = ref(document.documentElement.clientWidth / 2)
         const baseShiftY = ref(document.documentElement.clientHeight / 2)
         const isDragged = ref(false)
+        const isMouseOver = ref(false)
+        const mouseX = ref(0)
+        const mouseY = ref(0)
 
         // computed
         const graphScale = computed(
@@ -22,16 +25,30 @@ export const useGraphPositionStore = defineStore(
             () => rotateFactor.value / 10
         )
 
+        // setters
+        function resetGraph() {
+            shiftX.value = 0
+            shiftY.value = 0
+            scaleFactor.value = 0
+            rotateFactor.value = 0
+            isDragged.value = false
+            isMouseOver.value = false
+        }
+
         return {
             shiftX,
             shiftY,
             scaleFactor,
             rotateFactor,
             baseShiftX,
-            baseShiftY, 
+            baseShiftY,
             isDragged,
             graphScale,
-            graphRotate     
+            graphRotate,
+            isMouseOver,
+            mouseX,
+            mouseY,
+            resetGraph 
         }
     }
 )

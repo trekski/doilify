@@ -1,57 +1,65 @@
 <script setup>
 
-import { ref, computed, onMounted} from 'vue'
+// IMPORTS
 
-import MockGraph from './MockGraph.vue'
+// vue
+import { onMounted} from 'vue'
 
-// state (will be wrapped in pina store later)
-const shiftX = ref(0)
-const shiftY =  ref(0)
-const scaleFactor =  ref(0)
-const rotateFactor =  ref(0)
-const baseShiftX = ref(document.documentElement.clientWidth / 2)
-const baseShiftY = ref(document.documentElement.clientHeight / 2)
-const isDragged = ref(false);
+// components
+import MockGraph from '@/components/MockGraph.vue'
+
+// stores
+import { useGraphPositionStore } from '@/stores/graphPosition'
+const graphPositionStore = useGraphPositionStore()
+
+// const shiftX = ref(0)
+// const shiftY =  ref(0)
+// const scaleFactor =  ref(0)
+// const rotateFactor =  ref(0)
+// const baseShiftX = ref(document.documentElement.clientWidth / 2)
+// const baseShiftY = ref(document.documentElement.clientHeight / 2)
+// const isDragged = ref(false);
 
 // computed
-const graphScale = computed(
-    () => 2 ** (scaleFactor.value / 100)
-)
-const graphRotate = computed(
-  () => rotateFactor.value / 10
-)
+// const graphScale = computed(
+//     () => 2 ** (scaleFactor.value / 100)
+// )
+// const graphRotate = computed(
+//   () => rotateFactor.value / 10
+// )
 
-//methods
+// METHODS
+
 function dragStart () {
-  isDragged.value = true
+  graphPositionStore.isDragged = true
 }
 function dragStop () {
-  isDragged.value = false
+  graphPositionStore.isDragged = false
 }
 function dragPan (e) {
-  if (!isDragged.value) return
+  if (!graphPositionStore.isDragged) return
   executePan(e.movementX, e.movementY)
 }
 function executePan (deltaX, deltaY) {
   // to apply correct shifts, we need to transfortm pointer coords.
   // into the SVG-after-transformation coords.
-  deltaX /= graphScale.value
-  deltaY /= graphScale.value
-  const rads = graphRotate.value / 360 * 2 * Math.PI
-  shiftX.value += deltaX * Math.cos(rads) + deltaY * Math.sin(rads)
-  shiftY.value += -deltaX * Math.sin(rads) + deltaY * Math.cos(rads)
+  deltaX /= graphPositionStore.graphScale
+  deltaY /= graphPositionStore.graphScale
+  const rads = graphPositionStore.graphRotate / 360 * 2 * Math.PI
+  graphPositionStore.shiftX += deltaX * Math.cos(rads) + deltaY * Math.sin(rads)
+  graphPositionStore.shiftY += -deltaX * Math.sin(rads) + deltaY * Math.cos(rads)
 }
 function scrollZoom (e) {
-  let newZoom = scaleFactor.value
+  let newZoom = graphPositionStore.scaleFactor
   newZoom += e.wheelDeltaY / 4
   newZoom = Math.min(400, Math.max(-400, newZoom))
-  scaleFactor.value = newZoom
+  graphPositionStore.scaleFactor = newZoom
 }
 
 function dragPivot (e) {
-      if (!isDragged.value) return
-      const H = e.clientX - baseShiftX.value
-      const V = e.clientY - baseShiftY.value
+      if (!graphPositionStore.isDragged) return
+      const H = e.clientX - graphPositionStore.baseShiftX
+      const V = e.clientY - graphPositionStore.baseShiftY
       const R = Math.sqrt(H * H + V * V)
       let deltaRotate
       if (Math.abs(H) > Math.abs(V)) {
@@ -62,24 +70,29 @@ function dragPivot (e) {
         deltaRotate = (V > 0) ? -e.movementX : e.movementX
       }
       deltaRotate = deltaRotate * 650 / R
-      let newRotate =  rotateFactor.value + deltaRotate
+      let newRotate =  graphPositionStore.rotateFactor + deltaRotate
       newRotate = newRotate % 3600
-      rotateFactor.value = newRotate
+      graphPositionStore.rotateFactor = newRotate
 }
+
 function scrollPivot (e) {
-  let newRotate = rotateFactor.value
+  let newRotate = graphPositionStore.rotateFactor
   newRotate += e.wheelDeltaY
   newRotate = newRotate % 3600
-  rotateFactor.value = newRotate
+  graphPositionStore.rotateFactor = newRotate
 }
+
 function adjsutBase() {
-  baseShiftX.value = document.documentElement.clientWidth / 2
-  baseShiftY.value = document.documentElement.clientHeight / 2
+  graphPositionStore.baseShiftX = document.documentElement.clientWidth / 2
+  graphPositionStore.baseShiftY = document.documentElement.clientHeight / 2
 }
-// lifecycle hooks
- onMounted(
+
+// HOOKS
+
+onMounted(
    () => {window.addEventListener('resize', adjsutBase)}
 )
+
 </script>
 
 <template>
@@ -90,7 +103,6 @@ function adjsutBase() {
     
     @mousedown="dragStart"
     @mouseup="dragStop"
-    @mouseleave="dragStop"
 
     @mousemove.exact="dragPan"
     @mousemove.shift="dragPivot"
@@ -99,17 +111,23 @@ function adjsutBase() {
     @wheel.exact="scrollZoom"
     @mousewheel.shift="scrollPivot"
     @wheel.shift="scrollPivot"
+
   >
     <g
       id="graphMover"
-      :transform="`translate(${baseShiftX} ${baseShiftY}), scale(${graphScale}), rotate(${graphRotate}), translate(${shiftX} ${shiftY})`"
+      :transform="`translate(${graphPositionStore.baseShiftX} ${graphPositionStore.baseShiftY}), scale(${graphPositionStore.graphScale}), rotate(${graphPositionStore.graphRotate}), translate(${graphPositionStore.shiftX} ${graphPositionStore.shiftY})`"
       @keydown="k"
     >
-    <MockGraph />
+    <circle
+      :cx="graphPositionStore.mouseX - 100"
+      :cy="graphPositionStore.mouseY - 100"
+      r="100"
+      fill="lime"
+    /><MockGraph />
     </g>
     <circle
-      :cx="baseShiftX"
-      :cy="baseShiftY"
+      :cx="graphPositionStore.baseShiftX"
+      :cy="graphPositionStore.baseShiftY"
       r="5"
       fill="blue"
     />
@@ -119,7 +137,9 @@ function adjsutBase() {
       style=" fill: #aaa"
     >
       debug graph
+      ROTATE {{ graphPositionStore.graphRotate  }}
     </text>
+    
   </svg>
 </template>
 

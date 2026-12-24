@@ -15,8 +15,8 @@ export const useGraphPositionStore = defineStore(
             .velocityDecay(0.05)
             .alphaMin(0.00000001)
             .force(
-            'charge',
-            d3.forceManyBody()
+                'charge',
+                d3.forceManyBody()
                 .strength(-0.2)
                 .distanceMin(5)
                 .distanceMax(50)
@@ -68,8 +68,8 @@ export const useGraphPositionStore = defineStore(
             selectedNodes.value.push(s.getLastLoop())
         }
 
-        function refreshSimulation () {
-            if (simulationLive !== true) return
+        function refreshSimulation() {
+            if (simulationIsLive !== true) return
             simulation.value
                 .nodes(allNodes.value)
                 .force(
@@ -79,6 +79,61 @@ export const useGraphPositionStore = defineStore(
                 )
             .alpha(1)
             .restart()
+        }
+
+        function reheatSimulation() {
+            simulation.value.alpha(1).restart()
+        }
+
+        function makeStitch() {
+            let s = CrochetStitchFactory.getNewObject(
+                'ch', // TO DO: chagne this to a value from AppState store later!!!!!
+                'doily' // TO DO: the stitche's context. not really used. refactor this ?
+            )
+            s.crochet(
+                liveNode.value,
+                selectedNodes.value
+            )
+            stitches.value.push(s)
+            liveNode.value = s.getLastLoop()
+            refreshSimulation()
+        }
+
+        function unmakeStitch() {
+            if (stitches.value.length <= 1) return
+            simulation.value.stop()
+            let s = stitches.value.pop()
+            liveNode.value = stitches.value.at(-1).getLastLoop()
+            refreshSimulation()
+            s.apoptose()
+        }
+
+        function toggleNodeSelection (n) {
+            if (selectedNodes.value.includes(n)) {
+                selectedNodes.value = selectedNodes.value.filter(
+                    e => e.id !== n.id
+                )
+            } else {
+                selectedNodes.value.push(n)
+            }
+            orderSelectedNodes()
+        }
+
+        function orderSelectedNodes () {
+            let orderedNodes = selectedNodes.value
+            orderedNodes.sort(
+                (firstNode, secondNode) => {
+                    let x1 = firstNode.context.ordinal
+                    let x2 = secondNode.context.ordinal
+                    if (x1 === undefined || x2 === undefined) return undefined
+                    if (x1 !== x2) return (x2 - x1)
+                    x1 = firstNode.ordinal
+                    x2 = secondNode.ordinal
+                    if (x1 === undefined || x2 === undefined) return undefined
+                    return (x2 - x1)
+                }
+            )
+            selectedNodes.value = orderedNodes
         }
         
         // we're done
@@ -95,7 +150,11 @@ export const useGraphPositionStore = defineStore(
             allLinks,
             printableLinks,
             initiateGraph,
-            refreshSimulation
+            refreshSimulation,
+            reheatSimulation,
+            makeStitch,
+            unmakeStitch,
+            toggleNodeSelection
         }
     }
     

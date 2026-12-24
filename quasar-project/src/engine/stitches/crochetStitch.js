@@ -3,6 +3,7 @@ import CrochetOperationFactory from './operations/operationFactory.js'
 import OperationSubject from './operations/operationSubject.js'
 
 class CrochetStitch {
+
   // *** CLASS STATIC METHODS ***
   // and their wrappers to use them in instances
   get sequence () { return this._sequence } // reciupe how to create stitches internal graph
@@ -10,6 +11,7 @@ class CrochetStitch {
   get requiresPrevious () { return this._reqPrev } // true if the stitch requires prev. sittches last loop to hook into
   get requiredLoops () { return this._reqLoops } // how many other loops are needed to construct the stitch
   get ordinal () { return this._ordinal } // order of the stitch in the doily stitch stack
+  
   // *** CONSTRUCTOR ***
   constructor (type, requiresPrevious, requiredLoops, sequence, context) {
     // *** INIT STATIC ATTRIBUTES ***

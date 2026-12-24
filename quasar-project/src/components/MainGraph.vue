@@ -171,7 +171,7 @@ onMounted(
       </g>
     </g>
     <!-- items shown on top of the Mover will be fixed to screen-->
-    <g v-if="showDebug">
+    <g v-if="showDebug" id="debug">
       <circle
         :cx="graphPositionStore.baseShiftX"
         :cy="graphPositionStore.baseShiftY"

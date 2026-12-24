@@ -3,7 +3,7 @@
 // IMPORTS
 
 // vue
-import { onMounted} from 'vue'
+import { ref, onMounted} from 'vue'
 
 // components
 import MockGraph from '@/components/MockGraph.vue'
@@ -27,6 +27,10 @@ const graphPositionStore = useGraphPositionStore()
 // const graphRotate = computed(
 //   () => rotateFactor.value / 10
 // )
+
+// STATE
+
+const showDebug = ref(false) // show the debug graph or not?
 
 // METHODS
 
@@ -140,6 +144,7 @@ onMounted(
     @mouseleave="endTrackMouse"
 
   >
+    <!--- items included in graphMover will follow the pan/zoom/pivot commands-->
     <g
       id="graphMover"
       :transform="`
@@ -155,56 +160,61 @@ onMounted(
         )
       `"
     >
-    <circle v-if="graphPositionStore.isMouseOver"
-      :cx="graphPositionStore.mouseGraphX - 10"
-      :cy="graphPositionStore.mouseGraphY - 10"
-      r="10"
-      fill="lime"
-    /><MockGraph />
+      <g v-if="showDebug">
+        <circle v-if="graphPositionStore.isMouseOver"
+          :cx="graphPositionStore.mouseGraphX - 10"
+          :cy="graphPositionStore.mouseGraphY - 10"
+          r="10"
+          fill="lime"
+        />
+       <MockGraph />
+      </g>
     </g>
-    <circle
-      :cx="graphPositionStore.baseShiftX"
-      :cy="graphPositionStore.baseShiftY"
-      r="5"
-      fill="blue"
-    />
-    <text
-      x="100"
-      y="100"
-      style=" fill: #aaa"
-    >
-      screen
-      {{ graphPositionStore.mouseScreenX }} : {{ graphPositionStore.mouseScreenY }}
-      graph
-      {{ graphPositionStore.mouseGraphX }}
-    </text>
-    
+    <!-- items shown on top of the Mover will be fixed to screen-->
+    <g v-if="showDebug">
+      <circle
+        :cx="graphPositionStore.baseShiftX"
+        :cy="graphPositionStore.baseShiftY"
+        r="5"
+        fill="blue"
+      />
+      <text
+        x="100"
+        y="100"
+        style=" fill: #aaa"
+        v-if="showDebug"
+      >
+        <tspan x="100">debug</tspan>
+        <tspan x="100" dy="25">{{ graphPositionStore.mouseScreenX }} : {{ graphPositionStore.mouseScreenY }}</tspan>
+        <tspan x="100" dy="25">graph
+        {{ graphPositionStore.mouseGraphX }}</tspan>
+      </text>
+    </g>
   </svg>
 </template>
 
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style>
-#graph {
-  outline: solid 1px red;
-  outline-offset: -1px;
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  touch-action: none;
-}
 
-#graph text {
-  font: bold 30px sans-serif;
-  font-family: courier;
-  fill: gray;
-  stroke-width: 0px;
-  -webkit-user-select: none; /* Safari */
-  -moz-user-select: none; /* Firefox */
-  -ms-user-select: none; /* IE10+/Edge */
-  user-select: none; /* Standard */
-}
+  #graph {
+    outline: solid 1px red;
+    outline-offset: -1px;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    touch-action: none;
+  }
 
-
+  #graph text {
+    font: bold 30px sans-serif;
+    font-family: courier;
+    fill: gray;
+    stroke-width: 0px;
+    -webkit-user-select: none; /* Safari */
+    -moz-user-select: none; /* Firefox */
+    -ms-user-select: none; /* IE10+/Edge */
+    user-select: none; /* Standard */
+  }
 
 </style>

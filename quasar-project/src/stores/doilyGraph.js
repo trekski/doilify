@@ -1,10 +1,10 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import { CrochetStitchFactory } from '@/engine/stitches/stitchFactory.js'
+import CrochetStitchFactory from '../engine/stitches/stitchFactory'
 import * as d3 from 'd3'
 
-export const useGraphPositionStore = defineStore(
-    'graphPosition',
+export const useDoilyGraphStore = defineStore(
+    'doilyGraph',
     () => {
 
         //state
@@ -34,6 +34,16 @@ export const useGraphPositionStore = defineStore(
                 []
             )
         )
+        const selectableNodes = computed(
+            () => allNodes.value.filter(
+                e => (e.isLoopable & !e.isDeleted)
+            )
+        )
+        const unselectedNodes = computed(
+            () => selectableNodes.value.filter(
+                e => !selectedNodes.value.includes(e)
+            )
+        )
         const allLinks = computed(
             () => stitches.value.reduce(
                 (accumulator, currStitch) => accumulator.concat(currStitch._links),
@@ -44,19 +54,9 @@ export const useGraphPositionStore = defineStore(
             () => allLinks.value.filter(
                 e => (e.isPrintable & !e.isDeleted)
             )
-        )
-        const selectableNodes = computed(
-            allNodes.value.filter(
-                e => (e.isLoopable & !e.isDeleted)
-            )
-        )
-        const unselectedNodes = computed(
-            selectableNodes.value.filter(
-                e => !selectedNodes.value.includes(e)
-            )
-        )
+        )    
 
-        //setterss
+        //setters
 
         function initiateGraph() {
             if (stitches.value.length > 0) return
@@ -69,7 +69,7 @@ export const useGraphPositionStore = defineStore(
         }
 
         function refreshSimulation() {
-            if (simulationIsLive !== true) return
+            if (simulationIsLive.value !== true) return
             simulation.value
                 .nodes(allNodes.value)
                 .force(
@@ -139,16 +139,19 @@ export const useGraphPositionStore = defineStore(
         // we're done
 
         return {
+            // state
             stitches,
             simulation,
             simulationIsLive,
             liveNode,
+            selectedNodes,
+            // getters
             allNodes,
             selectableNodes,
-            selectedNodes,
             unselectedNodes,
             allLinks,
             printableLinks,
+            // methods
             initiateGraph,
             refreshSimulation,
             reheatSimulation,

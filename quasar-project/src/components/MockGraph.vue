@@ -27,3 +27,18 @@ const columns = ref(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L',
         fill="red"
     />
 </template>
+
+<style scoped>
+
+  text {
+    font: bold 30px sans-serif;
+    font-family: courier;
+    fill: lightgray;
+    stroke-width: 0px;
+    -webkit-user-select: none; /* Safari */
+    -moz-user-select: none; /* Firefox */
+    -ms-user-select: none; /* IE10+/Edge */
+    user-select: none; /* Standard */
+  }
+
+</style>

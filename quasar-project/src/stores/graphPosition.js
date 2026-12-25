@@ -8,7 +8,7 @@ export const useGraphPositionStore = defineStore(
         //state
         const shiftX = ref(0)
         const shiftY =  ref(0)
-        const scaleFactor = ref(0)
+        const scaleFactor = ref(140)
         const rotateFactor = ref(0)
         const baseShiftX = ref(document.documentElement.clientWidth / 2)
         const baseShiftY = ref(document.documentElement.clientHeight / 2)
@@ -29,7 +29,7 @@ export const useGraphPositionStore = defineStore(
         )
         const screenToGraph = computed(
             () => {
-                 let sx = mouseScreenX.value
+                let sx = mouseScreenX.value
                 let sy = mouseScreenY.value
                 sx -= baseShiftX.value
                 sy -= baseShiftY.value 
@@ -55,7 +55,7 @@ export const useGraphPositionStore = defineStore(
         function resetGraph() {
             shiftX.value = 0
             shiftY.value = 0
-            scaleFactor.value = 0
+            scaleFactor.value = 140
             rotateFactor.value = 0
             isDragged.value = false
             isMouseOver.value = false

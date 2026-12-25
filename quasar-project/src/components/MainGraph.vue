@@ -7,6 +7,7 @@ import { ref, onMounted} from 'vue'
 
 // components
 import MockGraph from '@/components/MockGraph.vue'
+import doilyNetGraph from '@/components/doilyNetGraph.vue'
 
 // stores
 import { useGraphPositionStore } from '@/stores/graphPosition'
@@ -14,7 +15,7 @@ const graphPositionStore = useGraphPositionStore()
 
 // STATE
 
-const showDebug = ref(false) // show the debug graph or not?
+const showDebug = ref(true) // show the debug graph or not?
 
 // METHODS
 
@@ -77,18 +78,17 @@ function adjsutBase() {
 
 function startTrackMouse () {
   graphPositionStore.isMouseOver = true
-  console.log("start track")
 }
 
 function endTrackMouse () {
   graphPositionStore.isMouseOver = false
-  console.log("end track")
 }
 
 function trackMouse(e) {
   graphPositionStore.mouseScreenX = e.offsetX
   graphPositionStore.mouseScreenY = e.offsetY
 }
+
 // HOOKS
 
 onMounted(
@@ -144,6 +144,7 @@ onMounted(
         />
        <MockGraph />
       </g>
+      <doilyNetGraph />
     </g>
     <!-- items shown on top of the Mover will be fixed to screen-->
     <g v-if="showDebug" id="debug">
@@ -160,9 +161,7 @@ onMounted(
         v-if="showDebug"
       >
         <tspan x="100">debug</tspan>
-        <tspan x="100" dy="25">{{ graphPositionStore.mouseScreenX }} : {{ graphPositionStore.mouseScreenY }}</tspan>
-        <tspan x="100" dy="25">graph
-        {{ graphPositionStore.mouseGraphX }}</tspan>
+        <tspan x="100" dy="25">scale f: {{ graphPositionStore.scaleFactor }}</tspan>
       </text>
     </g>
   </svg>
@@ -179,17 +178,6 @@ onMounted(
     height: 100%;
     position: absolute;
     touch-action: none;
-  }
-
-  #graph text {
-    font: bold 30px sans-serif;
-    font-family: courier;
-    fill: gray;
-    stroke-width: 0px;
-    -webkit-user-select: none; /* Safari */
-    -moz-user-select: none; /* Firefox */
-    -ms-user-select: none; /* IE10+/Edge */
-    user-select: none; /* Standard */
   }
 
 </style>

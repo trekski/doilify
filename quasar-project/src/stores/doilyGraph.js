@@ -23,7 +23,6 @@ export const useDoilyGraphStore = defineStore(
             )
         )
         const liveNode =ref(Object)
-        const selectedNodes=ref([])
         const simulationIsLive=ref(true)
 
         //computed
@@ -32,16 +31,6 @@ export const useDoilyGraphStore = defineStore(
             () => stitches.value.reduce(
                 (accumulator, currStitch) => accumulator.concat(currStitch._nodes),
                 []
-            )
-        )
-        const selectableNodes = computed(
-            () => allNodes.value.filter(
-                e => (e.isLoopable & !e.isDeleted)
-            )
-        )
-        const unselectedNodes = computed(
-            () => selectableNodes.value.filter(
-                e => !selectedNodes.value.includes(e)
             )
         )
         const allLinks = computed(
@@ -65,7 +54,6 @@ export const useDoilyGraphStore = defineStore(
             stitches.value.push(s)
             refreshSimulation()
             liveNode.value = s.getLastLoop()
-            selectedNodes.value.push(s.getLastLoop())
         }
 
         function refreshSimulation() {
@@ -85,14 +73,14 @@ export const useDoilyGraphStore = defineStore(
             simulation.value.alpha(1).restart()
         }
 
-        function makeStitch() {
+        function makeStitch(targetLoops = []) {
             let s = CrochetStitchFactory.getNewObject(
                 'ch', // TO DO: chagne this to a value from AppState store later!!!!!
                 'doily' // TO DO: the stitche's context. not really used. refactor this ?
             )
             s.crochet(
                 liveNode.value,
-                selectedNodes.value
+                targetLoops
             )
             stitches.value.push(s)
             liveNode.value = s.getLastLoop()
@@ -107,34 +95,6 @@ export const useDoilyGraphStore = defineStore(
             refreshSimulation()
             s.apoptose()
         }
-
-        function toggleNodeSelection (n) {
-            if (selectedNodes.value.includes(n)) {
-                selectedNodes.value = selectedNodes.value.filter(
-                    e => e.id !== n.id
-                )
-            } else {
-                selectedNodes.value.push(n)
-            }
-            orderSelectedNodes()
-        }
-
-        function orderSelectedNodes () {
-            let orderedNodes = selectedNodes.value
-            orderedNodes.sort(
-                (firstNode, secondNode) => {
-                    let x1 = firstNode.context.ordinal
-                    let x2 = secondNode.context.ordinal
-                    if (x1 === undefined || x2 === undefined) return undefined
-                    if (x1 !== x2) return (x2 - x1)
-                    x1 = firstNode.ordinal
-                    x2 = secondNode.ordinal
-                    if (x1 === undefined || x2 === undefined) return undefined
-                    return (x2 - x1)
-                }
-            )
-            selectedNodes.value = orderedNodes
-        }
         
         // we're done
 
@@ -144,11 +104,8 @@ export const useDoilyGraphStore = defineStore(
             simulation,
             simulationIsLive,
             liveNode,
-            selectedNodes,
             // getters
             allNodes,
-            selectableNodes,
-            unselectedNodes,
             allLinks,
             printableLinks,
             // methods
@@ -156,8 +113,7 @@ export const useDoilyGraphStore = defineStore(
             refreshSimulation,
             reheatSimulation,
             makeStitch,
-            unmakeStitch,
-            toggleNodeSelection
+            unmakeStitch
         }
     }
     

@@ -1,0 +1,29 @@
+<script setup>
+
+// stores
+import { useNodeSelectionStore   } from '@/stores/nodeSelection.js'
+const nodeSelection = useNodeSelectionStore()
+
+</script>
+
+<template>
+    <g id="node_selection_layer">
+        <circle
+            v-for="(node, index) in nodeSelection.selectableNodes"
+            :key="index"
+            :cx="node.x"
+            :cy="node.y"
+            class="nodeSelector"
+            :class="{selected : nodeSelection.selectedNodes.includes(node)}"
+            r="4"
+            @click="nodeSelection.toggleNodeSelection(node)"
+        />
+    </g>
+</template>
+
+<style scoped>
+    circle.nodeSelector {fill-opacity: 0%; }
+    circle:hover {fill:lime; fill-opacity: 50%;  stroke: 1px; stroke-width: 1px;}
+    circle.selected {fill :blue; fill-opacity: 70%; }
+    circle.selected:hover {fill :cyan; fill-opacity: 70%;}
+</style>

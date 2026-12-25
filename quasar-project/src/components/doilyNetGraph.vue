@@ -16,6 +16,7 @@ onMounted(
     doilyGraph.makeStitch()
     doilyGraph.makeStitch()
     doilyGraph.makeStitch()
+    doilyGraph.initiateGraph()
   }
 )
 

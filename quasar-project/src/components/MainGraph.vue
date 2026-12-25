@@ -8,6 +8,7 @@ import { ref, onMounted} from 'vue'
 // components
 import MockGraph from '@/components/MockGraph.vue'
 import doilyNetGraph from '@/components/doilyNetGraph.vue'
+import doilyNodeSelectGraph from '@/components/doilyNodeSelectGraph.vue'
 
 // stores
 import { useGraphPositionStore } from '@/stores/graphPosition'
@@ -145,6 +146,7 @@ onMounted(
        <MockGraph />
       </g>
       <doilyNetGraph />
+      <doilyNodeSelectGraph />
     </g>
     <!-- items shown on top of the Mover will be fixed to screen-->
     <g v-if="showDebug" id="debug">

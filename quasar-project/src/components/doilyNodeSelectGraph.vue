@@ -22,8 +22,8 @@ const nodeSelection = useNodeSelectionStore()
 </template>
 
 <style scoped>
-    circle.nodeSelector {fill-opacity: 0%; }
-    circle:hover {fill:lime; fill-opacity: 50%; }
-    circle.selected {fill :blue; fill-opacity: 70%; }
+    circle.nodeSelector {fill: gray; fill-opacity: 0%; stroke-width: 2px; stroke: blue; stroke-opacity: 0%;}
+    circle:hover {stroke: cyan;  stroke-opacity: 100%;     }
+    circle.selected {fill :blue; fill-opacity: 70%; stroke-opacity: 0%;}
     circle.selected:hover {fill :cyan; fill-opacity: 70%;}
 </style>

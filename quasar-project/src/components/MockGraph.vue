@@ -25,6 +25,7 @@ const columns = ref(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L',
         cy="0"
         r="10"
         fill="red"
+        @mousemove.stop=""
     />
 </template>
 

@@ -19,7 +19,7 @@ export const useNodeSelectionStore = defineStore(
 
         const selectableNodes = computed(
             () => doilyGraph.allNodes.filter(
-                e => (e.isLoopable & !e.isDeleted)
+                e => (e.id != liveNode.value.id & e.isLoopable & !e.isDeleted)
             )
         )
         const unselectedNodes = computed(

@@ -43,10 +43,30 @@ export const useNodeSelectionStore = defineStore(
             } else {
                 selectedNodes.value.push(n)
             }
-            console.log("toggled node " + n.id + "; is selected: " +selectedNodes.value.includes(n))
             orderSelectedNodes()
-            
-            
+        }
+        function removeNodeSelection(n) {
+            let nodes = selectedNodes.value.filter(
+                e => e.id != n.id
+            )
+            selectedNodes.value = nodes
+            orderSelectedNodes()
+        }   
+        function deleteLastStitch() {
+            let s = doilyGraph.liveNode.context
+            s._nodes.forEach(
+                e => {
+                    removeNodeSelection(e)
+                }
+            )
+            doilyGraph.unmakeStitch()
+            s = doilyGraph.liveNode.context
+            s._nodes.forEach(
+                e => {
+                    removeNodeSelection(e)
+                }
+            )   
+            orderSelectedNodes()
         }
         function orderSelectedNodes () {
             let orderedNodes = selectedNodes.value
@@ -76,7 +96,9 @@ export const useNodeSelectionStore = defineStore(
             liveNode,
             //setters
             toggleNodeSelection,
-            orderSelectedNodes
+            orderSelectedNodes,
+            removeNodeSelection,
+            deleteLastStitch
         }
 
     }

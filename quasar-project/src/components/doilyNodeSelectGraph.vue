@@ -9,7 +9,7 @@ const nodeSelection = useNodeSelectionStore()
 <template>
     <g id="node_selection_layer">
         <circle
-            v-for="(node, index) in nodeSelection.selectableNodes"
+            v-for="node in nodeSelection.selectableNodes"
             :key="node.id"
             :cx="node.x"
             :cy="node.y"
@@ -24,6 +24,7 @@ const nodeSelection = useNodeSelectionStore()
             :cy="nodeSelection.liveNode.y"
             class="nodeDeleter"
             r=4
+            @click="nodeSelection.deleteLastStitch()"
         />
     </g>
 </template>

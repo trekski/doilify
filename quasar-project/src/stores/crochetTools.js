@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 
 import { useDoilyGraphStore } from '@/stores/doilyGraph.js'
 import { useNodeSelectionStore } from '@/stores/nodeSelection.js'

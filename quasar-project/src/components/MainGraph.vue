@@ -9,6 +9,7 @@ import { ref, onMounted} from 'vue'
 import MockGraph from '@/components/MockGraph.vue'
 import doilyNetGraph from '@/components/doilyNetGraph.vue'
 import doilyNodeSelectGraph from '@/components/doilyNodeSelectGraph.vue'
+import toolAreaGraph from '@/components/toolAreaGraph.vue'
 
 // stores
 import { useGraphPositionStore } from '@/stores/graphPosition'
@@ -136,6 +137,7 @@ onMounted(
         )
       `"
     >
+      <toolAreaGraph />
       <g v-if="showDebug">
         <circle v-if="graphPositionStore.isMouseOver"
           :cx="graphPositionStore.mouseGraphX - 10"

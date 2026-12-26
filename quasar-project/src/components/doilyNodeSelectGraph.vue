@@ -1,7 +1,7 @@
 <script setup>
 
 // stores
-import { useNodeSelectionStore   } from '@/stores/nodeSelection.js'
+import { useNodeSelectionStore } from '@/stores/nodeSelection.js'
 const nodeSelection = useNodeSelectionStore()
 
 </script>

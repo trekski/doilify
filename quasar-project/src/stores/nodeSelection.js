@@ -28,11 +28,14 @@ export const useNodeSelectionStore = defineStore(
             )
         )
         
+        const liveNode = computed(
+            () => (
+                doilyGraph.liveNode
+            )
+        )
         // setters
 
         function toggleNodeSelection (n) {
-            console.log(n)
-            console.log(selectedNodes.value.includes(n))
             if (selectedNodes.value.includes(n)) {
                 selectedNodes.value = selectedNodes.value.filter(
                     e => e.id !== n.id
@@ -40,6 +43,7 @@ export const useNodeSelectionStore = defineStore(
             } else {
                 selectedNodes.value.push(n)
             }
+            console.log("toggled node " + n.id + "; is selected: " +selectedNodes.value.includes(n))
             orderSelectedNodes()
             
             
@@ -69,6 +73,7 @@ export const useNodeSelectionStore = defineStore(
             // getters
             selectableNodes,
             unselectedNodes,
+            liveNode,
             //setters
             toggleNodeSelection,
             orderSelectedNodes

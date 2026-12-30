@@ -10,6 +10,7 @@ import MockGraph from '@/components/MockGraph.vue'
 import doilyNetGraph from '@/components/doilyNetGraph.vue'
 import doilyNodeSelectGraph from '@/components/doilyNodeSelectGraph.vue'
 import toolAreaGraph from '@/components/toolAreaGraph.vue'
+import doilyBeautyGraph from '@/components/doilyBeautyGraph.vue'
 
 // stores
 import { useGraphPositionStore } from '@/stores/graphPosition'
@@ -148,6 +149,7 @@ onMounted(
        <MockGraph />
       </g>
       <doilyNetGraph />
+      <doilyBeautyGraph />
       <doilyNodeSelectGraph />
     </g>
     <!-- items shown on top of the Mover will be fixed to screen-->

@@ -123,7 +123,7 @@ function parseDrawingCmds (tokenizedCommands = []) {
   return parsedCmds
 }
 
-// cahce pahts taht we already know - we don't need to tokenize and parse them again
+// cache paths taht we already know - we don't need to tokenize and parse them again
 class PathLookupReigstry {
   static knownPaths = new Map()
   static getParsedPath (pathString) {

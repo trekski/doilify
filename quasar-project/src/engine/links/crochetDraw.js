@@ -1,5 +1,5 @@
 import CrochetLink from './crochetLink.js'
-import { PathLookupReigstry } from '../misc/graphics.js'
+import { PathLookupReigstry, Plotter } from '../misc/graphics.js'
 import DrawableLines from './drawableLines.js'
 
 class CrochetDraw extends CrochetLink {
@@ -33,6 +33,7 @@ class CrochetDraw extends CrochetLink {
       : path
     this.setNewPath(path)
   }
+
 }
 
 export default CrochetDraw

@@ -38,12 +38,7 @@ export const useDoilyGraphStore = defineStore(
                 (accumulator, currStitch) => accumulator.concat(currStitch._links),
                 []
             )
-        )
-        const printableLinks = computed( 
-            () => allLinks.value.filter(
-                e => (e.isPrintable & !e.isDeleted)
-            )
-        )    
+        )  
 
         //setters
 
@@ -107,7 +102,6 @@ export const useDoilyGraphStore = defineStore(
             // getters
             allNodes,
             allLinks,
-            printableLinks,
             // methods
             initiateGraph,
             refreshSimulation,

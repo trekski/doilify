@@ -71,6 +71,10 @@ class FactoryClass {
   isValidType (type) {
     return this.knownClasses.has(type)
   }
+
+  getAvailableClasses () {
+    return this.knownClasses.keys().toArray()
+  }
 }
 
 export default FactoryClass

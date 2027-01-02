@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 import { useDoilyGraphStore } from '@/stores/doilyGraph.js'
 import { useNodeSelectionStore } from '@/stores/nodeSelection.js'
-    
+import { useMakeCrochetSelectionStore } from '@/stores/makeCrochetSelection.js'    
 
 export const useCrochetToolStore = defineStore(
     'crochetTool',
@@ -12,6 +12,7 @@ export const useCrochetToolStore = defineStore(
         // other stores
         const nodeSelection = useNodeSelectionStore()
         const doilyGraph = useDoilyGraphStore()
+        const makeCrochetSelection = useMakeCrochetSelectionStore()
 
         function createNewStitch() {
             return 0

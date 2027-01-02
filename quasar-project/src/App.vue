@@ -4,6 +4,7 @@
 
 // compnents
 import MainGraph from './components/MainGraph.vue'
+import toolStitchPalette from '@/components/toolStitchPalette.vue'
 
 // stores
 import { useGraphPositionStore } from '@/stores/graphPosition'
@@ -28,15 +29,20 @@ function resetGraph() {
 </script>
 
 <template>
+
   <div id="wrapper">
     <div style="position: absolute; right: 10px">v. 1.0.0</div>
     <MainGraph />
 
     <q-btn style ="position: absolute; bottom: 10px; left: 10px;" label="reset" color="primary" @click="resetGraph"/>
+
+    <toolStitchPalette style="position: absolute; bottom: 20px; right: 50%; translate: 50% 0%"/>
   </div>
+
 </template>
 
 <style>
+
 #app {
   outline-offset: -1px;
   margin: 0px;

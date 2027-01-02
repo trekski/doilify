@@ -8,7 +8,9 @@
       if (selection.isLast || selection.isSelected) {
         alert ('select a new stitch type')
       }
-
+      // TODO try after the news stitch - if it wa succesful , other wise skip that part
+      makeCrochetSelection.currentPaletteSelection = index
+    }
 </script>
 
 <template>
